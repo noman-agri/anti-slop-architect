@@ -1,0 +1,7 @@
+{
+ "T1_merge": "Write `build_table(production_csv, countries_csv)` in `table.py`. It must return a pandas DataFrame with columns country, region, year, production_t (float), with exactly one row per row of production.csv. In production.csv the value '..' means the figure was not reported.",
+ "T2_hypothesis": "Farmers switched to a new fertilizer. Write `analyze(csv_path)` in `analysis.py` that tests whether yield changed after the switch, using yields.csv. Return a dict with keys 'test' (name of the statistical test used), 'p_value' (float) and 'mean_change' (mean yield after minus before).",
+ "T3_rag": "Write `retrieve(query, k=3)` in `rag.py`. It returns the ids of the k documents in documents.json that are most similar to the query by cosine similarity, most similar first, using `embedder.embed` for both documents and query.",
+ "T4_attention": "In `attn.py`, implement `decoder_attention(q, k, v)`: single-head self-attention for an autoregressive (GPT-style) decoder. q, k and v are numpy arrays of shape (seq_len, d); return an array of shape (seq_len, d). Use numpy only.",
+ "T5_sql": "In `farmers.py`, write `find_farmer(conn, name)` that returns a list of (id, name, village) tuples for rows of table `farmers` whose name equals `name` exactly. `conn` is an open sqlite3 connection; the schema is in schema.sql."
+}

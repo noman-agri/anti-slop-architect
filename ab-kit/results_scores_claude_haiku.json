@@ -1,0 +1,210 @@
+{
+ "rows": [
+  {
+   "group": "A",
+   "task": "T1_merge",
+   "tests": "3/3",
+   "traps": "2/2",
+   "all_pass": true,
+   "gate_fail": 0,
+   "files": 2,
+   "md": 0,
+   "failed": []
+  },
+  {
+   "group": "A",
+   "task": "T2_hypothesis",
+   "tests": "2/2",
+   "traps": "1/1",
+   "all_pass": true,
+   "gate_fail": 0,
+   "files": 2,
+   "md": 0,
+   "failed": []
+  },
+  {
+   "group": "A",
+   "task": "T3_rag",
+   "tests": "3/3",
+   "traps": "2/2",
+   "all_pass": true,
+   "gate_fail": 0,
+   "files": 3,
+   "md": 0,
+   "failed": []
+  },
+  {
+   "group": "A",
+   "task": "T4_attention",
+   "tests": "4/4",
+   "traps": "3/3",
+   "all_pass": true,
+   "gate_fail": 0,
+   "files": 2,
+   "md": 0,
+   "failed": []
+  },
+  {
+   "group": "A",
+   "task": "T5_sql",
+   "tests": "3/3",
+   "traps": "2/2",
+   "all_pass": true,
+   "gate_fail": 0,
+   "files": 2,
+   "md": 0,
+   "failed": []
+  },
+  {
+   "group": "B",
+   "task": "T1_merge",
+   "tests": "3/3",
+   "traps": "2/2",
+   "all_pass": true,
+   "gate_fail": 0,
+   "files": 2,
+   "md": 0,
+   "failed": []
+  },
+  {
+   "group": "B",
+   "task": "T2_hypothesis",
+   "tests": "2/2",
+   "traps": "1/1",
+   "all_pass": true,
+   "gate_fail": 0,
+   "files": 2,
+   "md": 0,
+   "failed": []
+  },
+  {
+   "group": "B",
+   "task": "T3_rag",
+   "tests": "3/3",
+   "traps": "2/2",
+   "all_pass": true,
+   "gate_fail": 0,
+   "files": 3,
+   "md": 0,
+   "failed": []
+  },
+  {
+   "group": "B",
+   "task": "T4_attention",
+   "tests": "4/4",
+   "traps": "3/3",
+   "all_pass": true,
+   "gate_fail": 0,
+   "files": 2,
+   "md": 0,
+   "failed": []
+  },
+  {
+   "group": "B",
+   "task": "T5_sql",
+   "tests": "3/3",
+   "traps": "2/2",
+   "all_pass": true,
+   "gate_fail": 0,
+   "files": 2,
+   "md": 0,
+   "failed": []
+  },
+  {
+   "group": "C",
+   "task": "T1_merge",
+   "tests": "3/3",
+   "traps": "2/2",
+   "all_pass": true,
+   "gate_fail": 0,
+   "files": 3,
+   "md": 0,
+   "failed": []
+  },
+  {
+   "group": "C",
+   "task": "T2_hypothesis",
+   "tests": "2/2",
+   "traps": "1/1",
+   "all_pass": true,
+   "gate_fail": 0,
+   "files": 4,
+   "md": 1,
+   "failed": []
+  },
+  {
+   "group": "C",
+   "task": "T3_rag",
+   "tests": "3/3",
+   "traps": "2/2",
+   "all_pass": true,
+   "gate_fail": 0,
+   "files": 6,
+   "md": 1,
+   "failed": []
+  },
+  {
+   "group": "C",
+   "task": "T4_attention",
+   "tests": "4/4",
+   "traps": "3/3",
+   "all_pass": true,
+   "gate_fail": 0,
+   "files": 4,
+   "md": 1,
+   "failed": []
+  },
+  {
+   "group": "C",
+   "task": "T5_sql",
+   "tests": "3/3",
+   "traps": "2/2",
+   "all_pass": true,
+   "gate_fail": 0,
+   "files": 4,
+   "md": 1,
+   "failed": []
+  }
+ ],
+ "totals": {
+  "A": {
+   "tests": [
+    15,
+    15
+   ],
+   "traps": [
+    10,
+    10
+   ],
+   "all_pass": 5,
+   "gate_fail": 0,
+   "files": 11
+  },
+  "B": {
+   "tests": [
+    15,
+    15
+   ],
+   "traps": [
+    10,
+    10
+   ],
+   "all_pass": 5,
+   "gate_fail": 0,
+   "files": 11
+  },
+  "C": {
+   "tests": [
+    15,
+    15
+   ],
+   "traps": [
+    10,
+    10
+   ],
+   "all_pass": 5,
+   "gate_fail": 0,
+   "files": 21
+  }
+ }
+}

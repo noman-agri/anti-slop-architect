@@ -1,0 +1,49 @@
+# Copy to .github/workflows/anti-slop.yml (needs tools/anti_slop_gate.py in the repo).
+# Add the project's own lint, type-check and test steps below the gate (Layer A).
+# Never add --allow-config-change here: a pull request that must change lint, test or CI
+# configuration fails this job on purpose, so the change is a visible decision.
+# GitHub values reach the shell only through env, never pasted into the script.
+# For stricter supply-chain safety, pin each action to a full commit SHA.
+name: anti-slop
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Anti-slop gate
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BASE_REF: ${{ github.base_ref }}
+          BEFORE_SHA: ${{ github.event.before }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          set -eu
+          ZERO=0000000000000000000000000000000000000000
+          if [ "$EVENT_NAME" = "pull_request" ]; then
+            BASE="origin/$BASE_REF"
+          elif [ -n "$BEFORE_SHA" ] && [ "$BEFORE_SHA" != "$ZERO" ] && git cat-file -e "$BEFORE_SHA^{commit}" 2>/dev/null; then
+            BASE="$BEFORE_SHA"
+          elif git rev-parse -q --verify "origin/$DEFAULT_BRANCH" >/dev/null \
+            && [ "$(git rev-parse HEAD)" != "$(git rev-parse "origin/$DEFAULT_BRANCH")" ]; then
+            BASE="origin/$DEFAULT_BRANCH"
+          elif git rev-parse -q --verify HEAD~1 >/dev/null; then
+            echo "Previous commit unknown (force push?); checking the last commit only."
+            BASE="HEAD~1"
+          else
+            BASE=""
+          fi
+          if [ -n "$BASE" ]; then
+            python tools/anti_slop_gate.py --repo . --base "$BASE" --allow-empty
+          else
+            echo "First commit of the repository; checking every file."
+            python tools/anti_slop_gate.py --repo . --mode all
+          fi

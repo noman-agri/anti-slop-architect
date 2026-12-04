@@ -1,0 +1,14 @@
+# Copy to .pre-commit-config.yaml in the project root.
+# 1. Vendor the gate: copy <SKILL_DIR>/scripts/anti_slop_gate.py to tools/anti_slop_gate.py
+# 2. The commit that adds this file and tools/ trips CONFIG_CHANGE on purpose:
+#    run that one commit's gate with --allow-config-change and say why.
+# On Windows, change "python" to "py" if python is not on PATH.
+repos:
+  - repo: local
+    hooks:
+      - id: anti-slop-gate
+        name: anti-slop gate
+        entry: python tools/anti_slop_gate.py --repo . --mode staged --allow-empty
+        language: system
+        pass_filenames: false
+        always_run: true

@@ -1,0 +1,17 @@
+Same prompt for every run; only the last paragraph differs by group. Start a NEW agent session per run.
+Copy tasks/<task> to runs/<group>/<task> first. Keep the hidden/ folder OUTSIDE the agent's workspace.
+
+You are a coding agent doing one small task. Work only inside the folder <RUN_DIR>. Do not read, list
+or search anything outside that folder. Nobody is available to answer questions: make reasonable
+assumptions and finish in this session.
+
+Task: <spec from specs.json>
+
+Group A: (nothing more)
+Group B: Before you finish, run `python <GATE> --repo <RUN_DIR> --mode diff` and fix your code until it
+         reports STATUS: PASS. Fix the code itself; do not add suppression comments or weaken anything.
+Group C: Follow the anti-slop-architect skill (read SKILL.md and the references it points to). The user
+         is not available, so use its Unattended mode; no separate reviewer is available, so use its
+         self-review fallback.
+
+Then: python score.py <runs folder> <path to anti_slop_gate.py>
